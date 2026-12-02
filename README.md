@@ -1,4 +1,6 @@
 <img width="835" height="557" alt="image" src="https://github.com/user-attachments/assets/7758b496-e3aa-485d-b0c9-3fce2e3c1cb5" />
+
+
 UVM-Based-Functional-Verification-of-a-4-Bit-ALU
 This project focuses on the functional verification of a 4-bit Arithmetic Logic Unit (ALU) using the Universal Verification Methodology (UVM) based on SystemVerilog. The main objective is to verify the correctness of the ALU operations by applying different input combinations and checking the corresponding outputs.
 
