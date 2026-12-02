@@ -1,0 +1,54 @@
+`timescale 1ns / 1ps
+//////////////////////////////////////////////////////////////////////////////////
+// Company: 
+// Engineer: 
+// 
+// Create Date: 25.10.2026 12:31:01
+// Design Name: 
+// Module Name: alu_4bit
+// Project Name: 
+// Target Devices: 
+// Tool Versions: 
+// Description: 
+// 
+// Dependencies: 
+// 
+// Revision:
+// Revision 0.01 - File Created
+// Additional Comments:
+// 
+//////////////////////////////////////////////////////////////////////////////////
+module alu_4bit ( 
+    input [3:0] A, B,           // 4-bit operands 
+    input [3:0] sel,            // Operation select (16 functions) 
+    input cin,                  // Carry-in for ADD/SUB 
+    output reg [3:0] out,       // 4-bit result 
+    output reg cout,            // Carry-out/overflow 
+    output reg zero             // Zero flag 
+); 
+ 
+always @(*) begin 
+    case (sel) 
+        4'b0000: {cout, out} = {1'b0, A & B};           // AND 
+        4'b0001: {cout, out} = {1'b0, A | B};           // OR   
+        4'b0010: {cout, out} = {1'b0, A ^ B};           // XOR 
+        4'b0011: {cout, out} = {1'b0, ~A};              // NOT A 
+        4'b0100: {cout, out} = A + B + cin;             // ADD 
+        4'b0101: {cout, out} = A - B - cin;             // SUB 
+        4'b0110: {cout, out} = {1'b0, A << 1};          // Shift Left 
+        4'b0111: {cout, out} = {1'b0, A >> 1};          // Shift Right 
+        4'b1000: out = A + 1;             // INC A 
+        4'b1001: out = A - 1;             // DEC A 
+        4'b1010: {cout, out} = {1'b0, A < B ? 4'b0001 : 4'b0000}; // SLT 
+        4'b1011: out = A & ~B;                          // AND NOT B 
+        4'b1100: out = A | ~B;                          // OR NOT B 
+        4'b1101: out = ~(A | B);                        // NOR 
+        4'b1110: out = ~(A & B);                        // NAND 
+        4'b1111: out = ~(A ^ B);                        // XNOR 
+        default: out = 4'b0000; 
+    endcase 
+end 
+ 
+always @(*) zero = (out == 4'b0000); 
+ 
+endmodule
